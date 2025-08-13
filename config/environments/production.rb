@@ -5,7 +5,6 @@ Rails.application.configure do
 
   # ---- 初期デプロイ用の簡易設定（Solid系とDB Cableを使わない） ----
   config.active_job.queue_adapter = :async   # Solid Queueは使わない
-  config.solid_queue.enabled = false         # ← Solid Queue を明示的に無効化（超重要）
   config.cache_store = :memory_store         # DB/Solid Cacheも使わない
 
   # Settings specified here will take precedence over those in config/application.rb.
