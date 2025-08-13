@@ -2,6 +2,16 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   config.hosts << ENV["RENDER_EXTERNAL_HOSTNAME"] if ENV["RENDER_EXTERNAL_HOSTNAME"].present?
+
+  # ---- 初期デプロイ用の簡易設定（Solid系とDB Cableを使わない） ----
+  config.active_job.queue_adapter = :async     # ← Solid Queue を使わない
+  config.solid_queue.enabled       = false
+
+  config.cache_store               = :memory_store
+  config.solid_cache.enabled       = false     # ← Solid Cache を使わない
+
+  config.action_cable.adapter      = :async    # ← DB バックエンドの Cable を使わない
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.

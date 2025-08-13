@@ -85,18 +85,17 @@ test:
 #
 # config/database.yml
 production:
-  primary:
-    <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
-  queue:
-    <<: *default
-    url: <%= ENV["QUEUE_DATABASE_URL"] %>
-  cache:
-    <<: *default
-    url: <%= ENV["CACHE_DATABASE_URL"] %>
-  cable:
-    <<: *default
-    url: <%= ENV["CABLE_DATABASE_URL"] %>
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
+#   queue:
+#     <<: *default
+#     url: <%= ENV["QUEUE_DATABASE_URL"] %>
+#   cache:
+#     <<: *default
+#     url: <%= ENV["CACHE_DATABASE_URL"] %>
+#   cable:
+#     <<: *default
+#     url: <%= ENV["CABLE_DATABASE_URL"] %>
 # production:
 #   primary: &primary_production
 #     <<: *default
